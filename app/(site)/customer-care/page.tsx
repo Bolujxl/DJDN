@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { COUNTRIES, COUNTRY_CODES } from "@/lib/currency";
+import { DELIVERY_INFO, DELIVERY_ZONES, PICKUP } from "@/lib/delivery";
 import { EMAIL_URL, SITE, WHATSAPP_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -16,9 +17,9 @@ const LINK =
 /**
  * Contact and shipping on one page (the footer's "Customer care", the old
  * /contact URL and the product page's shipping link all land here). Only facts
- * the business has confirmed are stated. Delivery fees and times are not yet
- * decided, so the page says they are shown at checkout rather than naming
- * numbers.
+ * the business has confirmed are stated. Delivery fees come from
+ * lib/delivery.ts, the same list checkout uses. Delivery times are not decided
+ * yet, so none are named.
  */
 export default function CustomerCarePage() {
   return (
@@ -92,12 +93,45 @@ export default function CustomerCarePage() {
         <h2 className="font-sans text-sm text-ink-muted">Shipping</h2>
         <p className="mt-6 max-w-xl font-sans text-sm leading-relaxed text-ink">
           {COUNTRY_CODES.length === 1
-            ? `We deliver across ${COUNTRIES[COUNTRY_CODES[0]].name}. Prices are in ${COUNTRIES[COUNTRY_CODES[0]].currencyName}.`
+            ? `We deliver in Lagos for now. Prices are in ${COUNTRIES[COUNTRY_CODES[0]].currencyName}.`
             : `We ship to ${COUNTRY_CODES.map((c) => COUNTRIES[c].name).join(", ")}. Prices show in your currency once we know where you are, and you can change the country at the bottom of any page or at checkout.`}
         </p>
         <p className="mt-6 max-w-xl font-sans text-sm leading-relaxed text-ink-muted">
-          Delivery fees and times depend on where you are. You&rsquo;ll see them
-          at checkout once you&rsquo;ve entered your address.
+          Delivery is by {DELIVERY_INFO.courier}, {DELIVERY_INFO.hours}. Order
+          before {DELIVERY_INFO.cutoff} for same-day delivery; later orders are
+          delivered the next day. The fee depends on your area: you choose it at
+          checkout and it&rsquo;s added to your total.
+        </p>
+        <dl className="mt-6 grid max-w-xl gap-x-10 sm:grid-cols-2">
+          {DELIVERY_ZONES.map((zone) => (
+            <div
+              key={zone.area}
+              className="flex items-baseline justify-between gap-6 border-b border-outline py-3 font-sans text-sm"
+            >
+              <dt className="text-ink">{zone.area}</dt>
+              <dd className="tabular-nums text-ink-muted">
+                ₦{zone.fee.toLocaleString("en-NG")}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-4 max-w-xl font-sans text-sm leading-relaxed text-ink-muted">
+          Not in one of these areas? Message us on{" "}
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={LINK}
+          >
+            WhatsApp
+          </a>{" "}
+          and we&rsquo;ll see what we can do.
+        </p>
+        <p className="mt-4 max-w-xl font-sans text-sm leading-relaxed text-ink-muted">
+          Prefer to collect? Pickup is free. Choose it at checkout.
+          {PICKUP.address
+            ? ` Collect from ${PICKUP.address}`
+            : " We’ll message you the address and a time once your order is ready."}
         </p>
 
         <h3 className="mt-10 font-sans text-sm text-ink">
