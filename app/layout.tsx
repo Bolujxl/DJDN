@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   // share URLs don't point at production.
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://djdn.com"),
   title: {
-    default: "DJDN — Considered everyday wear",
+    default: "DJDN - Considered everyday wear",
     template: "%s · DJDN",
   },
   description:
