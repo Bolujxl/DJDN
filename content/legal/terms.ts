@@ -29,7 +29,7 @@ Payment card information is processed by our payment provider in accordance with
 
 ## Delivery
 
-We deliver to locations within Nigeria. Delivery fees and estimated delivery periods will be displayed at checkout, depending on the delivery destination. Customers are responsible for providing accurate delivery information and ensuring that they are available to receive their orders.
+We currently deliver within Lagos, to the areas listed at checkout. The delivery fee for your area is shown at checkout before you pay. Deliveries are made between 9am and 7pm, and orders placed before 2pm can be delivered the same day. You may also choose to collect your order free of charge. Customers are responsible for providing accurate delivery information and ensuring that they are available to receive their orders.
 
 Delivery periods are estimates and may be affected by circumstances beyond our reasonable control. Where a significant delay occurs, we will notify the affected customer and discuss the available options.
 
