@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useCart } from "./cart-provider";
+import { SearchPanel } from "./search-panel";
 
 /**
  * Primary nav: shopping and content only (What's new, Men, Women, Blog), the
@@ -130,8 +131,19 @@ export function SiteHeader() {
   const [openDept, setOpenDept] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  // The page the search panel was opened on. Moving to another page clears it,
+  // so the panel never follows a shopper to the next page or reopens by itself
+  // when they come back.
+  const [searchPath, setSearchPath] = useState<string | null>(null);
   const { count } = useCart();
   const pathname = usePathname();
+  if (searchPath !== null && searchPath !== pathname) setSearchPath(null);
+  const searchOpen = searchPath !== null;
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const closeSearch = useCallback((options?: { restoreFocus?: boolean }) => {
+    setSearchPath(null);
+    if (options?.restoreFocus) searchButtonRef.current?.focus();
+  }, []);
   const isActive = (href?: string) =>
     Boolean(href) && (pathname === href || pathname.startsWith(`${href}/`));
   const headerRef = useRef<HTMLElement>(null);
@@ -142,6 +154,7 @@ export function SiteHeader() {
   // the menu flicker shut.
   function openMenu(label: string) {
     if (closeTimer.current) clearTimeout(closeTimer.current);
+    setSearchPath(null);
     setOpenDept(label);
   }
   function closeMenuSoon() {
@@ -187,7 +200,7 @@ export function SiteHeader() {
   }, []);
 
   // Never tuck the header away while a menu is open.
-  const tucked = hidden && !mobileOpen && openDept === null;
+  const tucked = hidden && !mobileOpen && openDept === null && !searchOpen;
 
   // Close the mega-menu on outside click or Escape.
   useEffect(() => {
@@ -278,7 +291,10 @@ export function SiteHeader() {
           className="-ml-2 rounded-full p-3 transition-[background-color,scale] duration-300 ease-out hover:bg-secondary/8 active:scale-90 active:bg-secondary/8 motion-reduce:transition-none lg:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen((v) => !v)}
+          onClick={() => {
+            setSearchPath(null);
+            setMobileOpen((v) => !v);
+          }}
         >
           {/* Both icons stay in place and trade places: the bars turn and fade
               out as the cross turns and fades in. */}
@@ -389,13 +405,25 @@ export function SiteHeader() {
 
         {/* Utility icons */}
         <div className="flex items-center gap-1 lg:justify-end">
-          <Link
-            href="/search"
+          <button
+            ref={searchButtonRef}
+            type="button"
             aria-label="Search"
+            aria-expanded={searchOpen}
+            aria-controls="search-panel"
+            onClick={() => {
+              if (searchOpen) {
+                closeSearch();
+                return;
+              }
+              setOpenDept(null);
+              setMobileOpen(false);
+              setSearchPath(pathname);
+            }}
             className={ICON_BUTTON}
           >
             <SearchIcon />
-          </Link>
+          </button>
           <Link
             href="/account"
             aria-label="Account"
@@ -425,6 +453,8 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
+
+      {searchOpen && <SearchPanel onClose={closeSearch} />}
 
       {/* Mobile nav, full-screen overlay. Sits outside the header on purpose:
           a transformed ancestor becomes the containing block for `fixed`
