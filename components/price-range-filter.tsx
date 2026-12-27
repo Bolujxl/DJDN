@@ -80,7 +80,7 @@ export function PriceRangeFilter({
   const field = (which: "lo" | "hi", current: number, label: string) => (
     <label className="flex-1">
       <span className="sr-only">{label}</span>
-      <span className="flex items-center gap-1 rounded-[18px] border border-outline bg-surface px-4 py-2.5 transition-colors focus-within:border-primary">
+      <span className="flex items-center gap-1 rounded-2xl border border-outline bg-surface px-4 py-2.5 transition-colors focus-within:border-primary">
         <span aria-hidden="true" className="font-sans text-base text-ink-muted">
           ₦
         </span>

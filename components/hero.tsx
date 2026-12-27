@@ -27,7 +27,7 @@ export function Hero() {
           </p>
           <Link
             href="/shop"
-            className="hero-rise mt-8 inline-block rounded-[18px] border border-ink [--d:0.24s] px-7 py-3 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
+            className="hero-rise mt-8 inline-block rounded-2xl border border-ink [--d:0.24s] px-7 py-3 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
           >
             Shop Now
           </Link>

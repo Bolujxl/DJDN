@@ -51,7 +51,7 @@ export function NewsletterForm({
     return (
       <p
         role="status"
-        className={`flex min-h-[3.125rem] items-center gap-3 rounded-[18px] border px-5 py-3 font-sans text-base ${
+        className={`flex min-h-[3.125rem] items-center gap-3 rounded-2xl border px-5 py-3 font-sans text-base ${
           light
             ? "border-outline bg-surface text-ink"
             : "border-white/20 bg-white/5 text-on-secondary"
@@ -96,7 +96,7 @@ export function NewsletterForm({
         placeholder="you@example.com"
         aria-invalid={status === "invalid"}
         aria-describedby={status === "invalid" ? `${id}-error` : undefined}
-        className={`w-full rounded-[18px] border px-5 py-3 font-sans text-base transition-colors sm:flex-1 ${
+        className={`w-full rounded-2xl border px-5 py-3 font-sans text-base transition-colors sm:flex-1 ${
           light
             ? "border-outline bg-surface text-ink placeholder:text-ink-muted focus:border-primary"
             : "border-white/20 bg-white/5 text-on-secondary placeholder:text-on-secondary-muted focus:border-white/40"
@@ -105,7 +105,7 @@ export function NewsletterForm({
       <button
         type="submit"
         disabled={status === "loading"}
-        className={`shrink-0 rounded-[18px] border px-6 py-3 font-sans text-sm transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98] disabled:opacity-60 ${
+        className={`shrink-0 rounded-2xl border px-6 py-3 font-sans text-sm transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98] disabled:opacity-60 ${
           light
             ? "border-ink text-ink"
             : "border-on-secondary text-on-secondary"

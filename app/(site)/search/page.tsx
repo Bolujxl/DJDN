@@ -65,11 +65,11 @@ function SearchForm({ query }: { query: string }) {
         maxLength={80}
         autoComplete="off"
         placeholder="Search products"
-        className="w-full rounded-[18px] border border-outline bg-surface px-5 py-3 font-sans text-base text-ink placeholder:text-ink-muted transition-colors focus:border-primary"
+        className="w-full rounded-2xl border border-outline bg-surface px-5 py-3 font-sans text-base text-ink placeholder:text-ink-muted transition-colors focus:border-primary"
       />
       <button
         type="submit"
-        className="shrink-0 rounded-[18px] border border-ink px-6 py-3 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
+        className="shrink-0 rounded-2xl border border-ink px-6 py-3 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
       >
         Search
       </button>

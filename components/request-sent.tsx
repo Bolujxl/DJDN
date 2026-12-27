@@ -82,7 +82,7 @@ export function RequestSent({
       </Heading>
 
       <div
-        className="hero-rise mt-8 inline-flex items-center gap-5 rounded-[18px] border border-outline bg-background-alt py-3 pl-5 pr-3"
+        className="hero-rise mt-8 inline-flex items-center gap-5 rounded-2xl border border-outline bg-background-alt py-3 pl-5 pr-3"
         style={delay(0.22)}
       >
         <div className="text-left">

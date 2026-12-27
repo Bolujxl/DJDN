@@ -128,7 +128,7 @@ export default function AboutPage() {
         <div className="mt-20 flex flex-wrap items-center gap-x-8 gap-y-4 lg:mt-28">
           <Link
             href="/shop"
-            className="inline-block rounded-[18px] border border-ink px-7 py-3 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
+            className="inline-block rounded-2xl border border-ink px-7 py-3 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
           >
             Shop Now
           </Link>

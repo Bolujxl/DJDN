@@ -131,7 +131,7 @@ export function CartView() {
             <button
               type="button"
               disabled
-              className="mt-6 w-full cursor-not-allowed rounded-[18px] border border-outline px-7 py-3.5 text-ink-muted"
+              className="mt-6 w-full cursor-not-allowed rounded-2xl border border-outline px-7 py-3.5 text-ink-muted"
             >
               Checkout coming soon
             </button>

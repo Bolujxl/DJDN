@@ -32,7 +32,7 @@ export function LookbookBanner() {
         <div className="mt-6">
           <Link
             href="/shop"
-            className="inline-block rounded-[18px] border border-white px-7 py-3 font-sans text-sm text-white transition-colors hover:border-primary hover:bg-primary active:scale-[0.98]"
+            className="inline-block rounded-2xl border border-white px-7 py-3 font-sans text-sm text-white transition-colors hover:border-primary hover:bg-primary active:scale-[0.98]"
           >
             Shop Now
           </Link>

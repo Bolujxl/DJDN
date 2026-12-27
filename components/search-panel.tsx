@@ -82,7 +82,7 @@ export function SearchPanel({
               enterKeyHint="search"
               maxLength={80}
               placeholder="Search products"
-              className="w-full rounded-[18px] border border-outline bg-surface px-5 py-3 font-sans text-base text-ink placeholder:text-ink-muted transition-colors focus:border-primary"
+              className="w-full rounded-2xl border border-outline bg-surface px-5 py-3 font-sans text-base text-ink placeholder:text-ink-muted transition-colors focus:border-primary"
             />
           </form>
           <button

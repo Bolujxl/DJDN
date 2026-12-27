@@ -29,7 +29,7 @@ export default function Error({
         <button
           type="button"
           onClick={reset}
-          className="rounded-[18px] border border-ink px-7 py-3.5 text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
+          className="rounded-2xl border border-ink px-7 py-3.5 text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
         >
           Try again
         </button>

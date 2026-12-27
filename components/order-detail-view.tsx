@@ -202,7 +202,7 @@ export function OrderDetailView({
             <div className="mt-12">
               <Link
                 href="/shop"
-                className="inline-block rounded-[18px] border border-ink px-7 py-3.5 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
+                className="inline-block rounded-2xl border border-ink px-7 py-3.5 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
               >
                 Keep shopping
               </Link>

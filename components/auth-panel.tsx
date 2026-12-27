@@ -22,13 +22,13 @@ type View = "login" | "create" | "forgot";
 type Status = "idle" | "loading" | "sent" | "confirm";
 
 const INPUT =
-  "w-full rounded-[18px] border border-outline bg-surface px-5 py-3 font-sans text-base text-ink placeholder:text-ink-muted transition-colors focus:border-primary aria-[invalid=true]:border-error";
+  "w-full rounded-2xl border border-outline bg-surface px-5 py-3 font-sans text-base text-ink placeholder:text-ink-muted transition-colors focus:border-primary aria-[invalid=true]:border-error";
 const LABEL = "mb-2 block font-sans text-xs text-ink-muted";
 const BUTTON =
-  "rounded-[18px] border border-ink px-7 py-3.5 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98] disabled:opacity-60";
+  "rounded-2xl border border-ink px-7 py-3.5 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98] disabled:opacity-60";
 // Quieter than BUTTON: a lighter outline and muted text, for the alternative way in.
 const SECONDARY_BUTTON =
-  "rounded-[18px] border border-outline px-5 py-2.5 font-sans text-sm text-ink-muted transition-colors hover:border-ink hover:text-ink active:scale-[0.98] disabled:opacity-60";
+  "rounded-2xl border border-outline px-5 py-2.5 font-sans text-sm text-ink-muted transition-colors hover:border-ink hover:text-ink active:scale-[0.98] disabled:opacity-60";
 const LINK =
   "text-ink underline underline-offset-4 transition-colors hover:text-primary-hover";
 const FIELD_ERROR = "mt-2 font-sans text-sm text-error";

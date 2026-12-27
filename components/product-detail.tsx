@@ -209,7 +209,7 @@ export function ProductDetail({ product }: { product: Product }) {
               ref={addRef}
               type="button"
               onClick={onAdd}
-              className="mt-2 w-full rounded-[18px] border border-ink px-7 py-3.5 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
+              className="mt-2 w-full rounded-2xl border border-ink px-7 py-3.5 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
             >
               Add to cart
             </button>
@@ -268,7 +268,7 @@ export function ProductDetail({ product }: { product: Product }) {
           <button
             type="button"
             onClick={onAddFromBar}
-            className="shrink-0 rounded-[18px] border border-ink px-6 py-3 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
+            className="shrink-0 rounded-2xl border border-ink px-6 py-3 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
           >
             {size ? "Add to cart" : "Select a size"}
           </button>

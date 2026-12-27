@@ -23,7 +23,7 @@ export function CountrySelect() {
         onChange={(e) => {
           if (isCountry(e.target.value)) setCountry(e.target.value);
         }}
-        className="rounded-[18px] border border-white/20 bg-transparent px-3 py-2 text-base text-on-secondary transition-colors hover:border-white/40 sm:text-sm"
+        className="rounded-2xl border border-white/20 bg-transparent px-3 py-2 text-base text-on-secondary transition-colors hover:border-white/40 sm:text-sm"
       >
         {COUNTRY_CODES.map((code) => (
           <option key={code} value={code} className="text-ink">

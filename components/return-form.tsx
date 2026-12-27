@@ -9,7 +9,7 @@ import { EMAIL_URL, SITE, WHATSAPP_URL } from "@/lib/site";
 import { RequestSent } from "./request-sent";
 
 const INPUT =
-  "w-full rounded-[18px] border border-outline bg-surface px-5 py-3 font-sans text-base text-ink placeholder:text-ink-muted transition-colors focus:border-primary";
+  "w-full rounded-2xl border border-outline bg-surface px-5 py-3 font-sans text-base text-ink placeholder:text-ink-muted transition-colors focus:border-primary";
 
 const LABEL = "mb-2 block font-sans text-xs text-ink-muted";
 
@@ -165,7 +165,7 @@ function ReturnFormInner({ onReset }: { onReset: () => void }) {
       <button
         type="submit"
         disabled={pending}
-        className="mt-1 rounded-[18px] border border-ink px-7 py-3.5 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98] disabled:opacity-60"
+        className="mt-1 rounded-2xl border border-ink px-7 py-3.5 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98] disabled:opacity-60"
       >
         {pending ? "Sending…" : "Send return request"}
       </button>

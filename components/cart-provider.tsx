@@ -308,7 +308,7 @@ function AddedPopup({ item, onClose }: { item: CartItem; onClose: () => void }) 
         <Link
           href="/cart"
           onClick={onClose}
-          className="flex-1 rounded-[18px] border border-ink px-5 py-3 text-center font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
+          className="flex-1 rounded-2xl border border-ink px-5 py-3 text-center font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
         >
           View cart
         </Link>

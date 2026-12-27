@@ -300,7 +300,7 @@ export function CheckoutView() {
                     ).map(([value, title, note]) => (
                       <label
                         key={value}
-                        className="flex cursor-pointer items-start gap-3 rounded-[18px] border border-outline px-5 py-3.5 font-sans text-sm transition-colors has-[:checked]:border-ink"
+                        className="flex cursor-pointer items-start gap-3 rounded-2xl border border-outline px-5 py-3.5 font-sans text-sm transition-colors has-[:checked]:border-ink"
                       >
                         <input
                           type="radio"
@@ -612,7 +612,7 @@ export function CheckoutView() {
 
             <button
               type="submit"
-              className="mt-6 w-full rounded-[18px] border border-ink px-7 py-3.5 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
+              className="mt-6 w-full rounded-2xl border border-ink px-7 py-3.5 font-sans text-sm text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white active:scale-[0.98]"
             >
               Continue to payment
             </button>
@@ -635,7 +635,7 @@ export function CheckoutView() {
 }
 
 const INPUT =
-  "w-full rounded-[18px] border border-outline bg-surface px-5 py-3 font-sans text-base text-ink placeholder:text-ink-muted transition-colors focus:border-primary aria-[invalid=true]:border-error";
+  "w-full rounded-2xl border border-outline bg-surface px-5 py-3 font-sans text-base text-ink placeholder:text-ink-muted transition-colors focus:border-primary aria-[invalid=true]:border-error";
 
 function ErrorText({ id, text }: { id: string; text: string }) {
   return (
